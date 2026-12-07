@@ -1,0 +1,155 @@
+/* ==========================================================================
+   Zichen Work — 设计令牌
+   暗色为默认主题，浅色主题通过 [data-theme="light"] 覆盖。
+   所有颜色、间距、圆角、阴影、动效集中在此，组件层只引用变量。
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* --- 背景层级：从最底到最上，制造纵深 --- */
+  --bg-base: #0b0d12;
+  --bg-sunken: #080a0e;
+  --bg-surface: #12151c;
+  --bg-raised: #191d26;
+  --bg-overlay: #1f242f;
+  --bg-hover: rgba(255, 255, 255, 0.045);
+  --bg-active: rgba(255, 255, 255, 0.08);
+
+  /* --- 文字层级 --- */
+  --text-primary: #e8ecf4;
+  --text-secondary: #a3adc0;
+  --text-tertiary: #6f7a8d;
+  --text-disabled: #4a5464;
+  --text-inverse: #0b0d12;
+
+  /* --- 描边 --- */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-focus: #6d7cff;
+
+  /* --- 品牌主色：靛蓝紫，暗色下对比度充足 --- */
+  --accent: #6d7cff;
+  --accent-hover: #808dff;
+  --accent-active: #5b6aee;
+  --accent-subtle: rgba(109, 124, 255, 0.14);
+  --accent-text: #a8b2ff;
+  --accent-gradient: linear-gradient(135deg, #6d7cff 0%, #9d6bff 100%);
+
+  /* --- 语义色 --- */
+  --success: #3ecf8e;
+  --success-subtle: rgba(62, 207, 142, 0.14);
+  --warning: #f5b544;
+  --warning-subtle: rgba(245, 181, 68, 0.14);
+  --danger: #f2555a;
+  --danger-subtle: rgba(242, 85, 90, 0.14);
+  --info: #4cb8f5;
+  --info-subtle: rgba(76, 184, 245, 0.14);
+
+  /* --- 字体 --- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+
+  --leading-tight: 1.35;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+
+  /* --- 间距 --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* --- 圆角 --- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  /* --- 阴影 --- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.6);
+
+  /* --- 动效 --- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+
+  /* --- 布局尺寸 --- */
+  --sidebar-width: 268px;
+  --panel-width: 320px;
+  --header-height: 52px;
+  --composer-max-width: 780px;
+}
+
+/* ==========================================================================
+   浅色主题
+   ========================================================================== */
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-base: #f7f8fa;
+  --bg-sunken: #eef0f4;
+  --bg-surface: #ffffff;
+  --bg-raised: #ffffff;
+  --bg-overlay: #ffffff;
+  --bg-hover: rgba(0, 0, 0, 0.035);
+  --bg-active: rgba(0, 0, 0, 0.06);
+
+  --text-primary: #16181d;
+  --text-secondary: #5a6376;
+  --text-tertiary: #8b93a5;
+  --text-disabled: #b3b9c6;
+  --text-inverse: #ffffff;
+
+  --border-subtle: rgba(0, 0, 0, 0.05);
+  --border-default: rgba(0, 0, 0, 0.1);
+  --border-strong: rgba(0, 0, 0, 0.16);
+
+  --accent-subtle: rgba(109, 124, 255, 0.1);
+  --accent-text: #5461e8;
+
+  --success-subtle: rgba(62, 207, 142, 0.16);
+  --warning-subtle: rgba(245, 181, 68, 0.18);
+  --danger-subtle: rgba(242, 85, 90, 0.12);
+  --info-subtle: rgba(76, 184, 245, 0.14);
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08);
+  --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.12);
+  --shadow-xl: 0 24px 64px rgba(16, 24, 40, 0.16);
+}
+
+/* 尊重系统的减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

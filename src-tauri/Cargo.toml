@@ -1,0 +1,91 @@
+[package]
+name = "zichen-work"
+version = "0.1.0"
+description = "Universal AI assistant workbench"
+authors = ["Zichen"]
+edition = "2021"
+rust-version = "1.82"
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "zichen_work_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# 异步运行时：Tauri 2 内部已是 tokio，这里复用同一套
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "process"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+futures-util = "0.3"
+
+# HTTP：用 rustls 而非 native-tls，避免依赖系统 OpenSSL，
+# 打包后体积更可控且跨平台行为一致。
+reqwest = { version = "0.12", default-features = false, features = [
+    "json",
+    "stream",
+    "rustls-tls",
+    "gzip",
+    "brotli",
+    "deflate",
+    "charset",
+    "cookies",
+] }
+
+# 持久化：bundled 把 SQLite 一起编进去，用户机器无需预装
+rusqlite = { version = "0.37", features = ["bundled"] }
+
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "6"
+thiserror = "2"
+log = "0.4"
+env_logger = "0.11"
+rand = "0.9"
+
+# 文件内容检索（search_files 工具）
+regex = "1"
+
+# 图片附件转 data URL 需要 base64 编码
+base64 = "0.22"
+
+# HTML 解析与正文提取。
+# ego-tree 是 scraper 底层用的树结构，这里直接依赖以便自定义序列化
+# （需要在遍历时过滤噪声子树并改写链接）。版本必须与 scraper 保持一致。
+scraper = "0.24"
+ego-tree = "0.10"
+
+# HTML → Markdown
+htmd = "0.5"   # GFM 表格/嵌套列表支持完整，维护活跃
+
+# Office 文档：docx / xlsx / pptx 本质都是 zip + XML
+zip = { version = "6", default-features = false, features = ["deflate"] }
+quick-xml = "0.38"
+calamine = "0.31"
+
+# 字符集解码：中文环境的 txt/csv 常是 GBK
+encoding_rs = "0.8"
+
+# 流式响应解析
+bytes = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
